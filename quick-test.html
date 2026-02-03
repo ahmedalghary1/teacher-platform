@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار سريع</title>
+</head>
+<body>
+    <h1>اختبار النظام</h1>
+    <button onclick="testLogin()">اختبر تسجيل الدخول</button>
+    <button onclick="clearData()">مسح البيانات</button>
+    <div id="result"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function testLogin() {
+            console.log('عدد المستخدمين:', lms.users.length);
+            console.log('المستخدمون:', lms.users);
+            
+            const result = lms.login('ahmed@example.com', '123456');
+            console.log('نتيجة التسجيل:', result);
+            
+            document.getElementById('result').innerHTML = `
+                <h2>${result.success ? 'نجح ✅' : 'فشل ❌'}</h2>
+                <p>${JSON.stringify(result, null, 2)}</p>
+            `;
+        }
+
+        function clearData() {
+            localStorage.clear();
+            sessionStorage.clear();
+            location.reload();
+        }
+
+        // اختبر فوراً
+        console.log('تم تحميل النظام');
+        console.log('البيانات الأولية:', {
+            users: lms.users.length,
+            courses: lms.courses.length
+        });
+    </script>
+</body>
+</html>

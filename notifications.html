@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإشعارات - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open"></i> أكاديميتي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="dashboardLink">
+                            <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">
+                            <i class="fas fa-user-circle"></i> الملف الشخصي
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="notifications.html">
+                            <i class="fas fa-bell"></i> الإشعارات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="themeToggle">🌙</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline btn-sm" href="login.html" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> تسجيل خروج
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Tabs -->
+        <div class="mb-4">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#notificationsTab">
+                        <i class="fas fa-bell"></i> الإشعارات <span class="badge bg-danger" id="notifCount">0</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#messagesTab">
+                        <i class="fas fa-envelope"></i> الرسائل <span class="badge bg-info" id="msgCount">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+            <!-- Notifications Tab -->
+            <div class="tab-pane fade show active" id="notificationsTab">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">إشعاراتك</h4>
+                            <button class="btn btn-sm btn-outline-primary" onclick="markAllAsRead()">
+                                <i class="fas fa-check-double"></i> وضع علامة على الكل كمقروء
+                            </button>
+                        </div>
+
+                        <div id="notificationsList" class="list-group">
+                            <!-- Notifications will be loaded here -->
+                        </div>
+
+                        <div id="emptyNotifications" class="alert alert-info text-center mt-4" style="display: none;">
+                            <i class="fas fa-info-circle fa-2x mb-3"></i>
+                            <p>لا توجد إشعارات حالياً</p>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-filter"></i> الفلاتر
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="filterAll" checked onchange="filterNotifications()">
+                                    <label class="form-check-label" for="filterAll">
+                                        جميع الإشعارات
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="filterCourse" onchange="filterNotifications()">
+                                    <label class="form-check-label" for="filterCourse">
+                                        <i class="fas fa-book" style="color: #6366f1;"></i> الكورسات
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="filterExam" onchange="filterNotifications()">
+                                    <label class="form-check-label" for="filterExam">
+                                        <i class="fas fa-pen-fancy" style="color: #a855f7;"></i> الامتحانات
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="filterMessage" onchange="filterNotifications()">
+                                    <label class="form-check-label" for="filterMessage">
+                                        <i class="fas fa-envelope" style="color: #06d6a0;"></i> الرسائل
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="filterSystem" onchange="filterNotifications()">
+                                    <label class="form-check-label" for="filterSystem">
+                                        <i class="fas fa-cogs" style="color: #f59e0b;"></i> النظام
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <i class="fas fa-cog"></i> الإعدادات
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-warning btn-sm w-100 mb-2" onclick="clearOldNotifications()">
+                                    <i class="fas fa-trash"></i> حذف الإشعارات القديمة
+                                </button>
+                                <button class="btn btn-danger btn-sm w-100" onclick="deleteAllNotifications()">
+                                    <i class="fas fa-trash-alt"></i> حذف جميع الإشعارات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div class="tab-pane fade" id="messagesTab">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">رسائلك</h4>
+                            <input type="text" class="form-control w-25" placeholder="بحث..." id="messageSearch" onkeyup="searchMessages()">
+                        </div>
+
+                        <div id="messagesList" class="list-group">
+                            <!-- Messages will be loaded here -->
+                        </div>
+
+                        <div id="emptyMessages" class="alert alert-info text-center mt-4" style="display: none;">
+                            <i class="fas fa-envelope-open fa-2x mb-3"></i>
+                            <p>لا توجد رسائل حالياً</p>
+                        </div>
+                    </div>
+
+                    <!-- Compose -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-pen"></i> إرسال رسالة جديدة
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">إلى</label>
+                                    <select class="form-select" id="recipientSelect">
+                                        <option selected disabled>اختر المستقبل...</option>
+                                        <!-- Options will be loaded -->
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">الرسالة</label>
+                                    <textarea class="form-control" id="messageText" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i> إرسال
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة التعليم الذكية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let allNotifications = [];
+        let allMessages = [];
+
+        function loadNotifications() {
+            const user = lms.currentUser;
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load dashboard link
+            const dashboardLink = document.getElementById('dashboardLink');
+            if (user.role === 'teacher') {
+                dashboardLink.href = 'dashboard-teacher.html';
+            } else {
+                dashboardLink.href = 'dashboard-student.html';
+            }
+
+            // Get notifications
+            allNotifications = lms.notifications.filter(n => n.userId === user.id);
+            allMessages = lms.messages.filter(m => m.toId === user.id);
+
+            displayNotifications();
+            displayMessages();
+            updateCounts();
+
+            // Load recipients for message compose
+            loadRecipients();
+        }
+
+        function displayNotifications() {
+            const container = document.getElementById('notificationsList');
+            const empty = document.getElementById('emptyNotifications');
+
+            if (allNotifications.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = allNotifications.map(notif => `
+                <div class="list-group-item ${notif.read ? '' : 'bg-light'} p-3 animation: fadeIn">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <div class="d-flex gap-2 align-items-center mb-2">
+                                ${getNotificationIcon(notif.type)}
+                                <h6 class="mb-0">${getNotificationTitle(notif.type)}</h6>
+                                ${!notif.read ? '<span class="badge bg-primary">جديد</span>' : ''}
+                            </div>
+                            <p class="mb-2">${notif.message}</p>
+                            <small class="text-muted">${Utils.formatDate(notif.createdDate)}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteNotification(${notif.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayMessages() {
+            const container = document.getElementById('messagesList');
+            const empty = document.getElementById('emptyMessages');
+
+            if (allMessages.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = allMessages.map(msg => {
+                const sender = lms.users.find(u => u.id === msg.fromId);
+                return `
+                    <div class="list-group-item ${msg.read ? '' : 'bg-light'} p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex gap-2 align-items-center mb-2">
+                                    <span style="font-size: 1.5rem;">${sender?.avatar || '👤'}</span>
+                                    <div>
+                                        <h6 class="mb-0">${sender?.name || 'مستخدم غير معروف'}</h6>
+                                        <small class="text-muted">${sender?.role === 'teacher' ? 'معلم' : 'طالب'}</small>
+                                    </div>
+                                    ${!msg.read ? '<span class="badge bg-primary">جديدة</span>' : ''}
+                                </div>
+                                <p class="mb-2">${msg.message}</p>
+                                <small class="text-muted">${Utils.formatDate(msg.sentDate)}</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteMessage(${msg.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'course': '<i class="fas fa-book" style="color: #6366f1;"></i>',
+                'exam': '<i class="fas fa-pen-fancy" style="color: #a855f7;"></i>',
+                'message': '<i class="fas fa-envelope" style="color: #06d6a0;"></i>',
+                'system': '<i class="fas fa-cogs" style="color: #f59e0b;"></i>'
+            };
+            return icons[type] || '<i class="fas fa-bell"></i>';
+        }
+
+        function getNotificationTitle(type) {
+            const titles = {
+                'course': 'إخطار كورس',
+                'exam': 'إخطار امتحان',
+                'message': 'رسالة جديدة',
+                'system': 'إشعار النظام'
+            };
+            return titles[type] || 'إشعار جديد';
+        }
+
+        function updateCounts() {
+            const unreadNotifs = allNotifications.filter(n => !n.read).length;
+            const unreadMsgs = allMessages.filter(m => !m.read).length;
+            
+            document.getElementById('notifCount').textContent = unreadNotifs;
+            document.getElementById('msgCount').textContent = unreadMsgs;
+        }
+
+        function loadRecipients() {
+            const user = lms.currentUser;
+            let recipients = [];
+
+            if (user.role === 'teacher') {
+                // Show students
+                recipients = lms.getTeacherStudents(user.id);
+            } else {
+                // Show teacher and other students
+                const courses = lms.getStudentCourses(user.id);
+                const courseIds = courses.map(c => c.id);
+                recipients = Array.from(new Set(
+                    lms.enrollments
+                        .filter(e => courseIds.includes(e.courseId))
+                        .map(e => lms.users.find(u => u.id === e.studentId))
+                        .filter(u => u && u.id !== user.id)
+                ));
+                // Add teacher
+                courses.forEach(course => {
+                    const teacher = lms.users.find(u => u.id === course.instructor);
+                    if (teacher && !recipients.find(r => r.id === teacher.id)) {
+                        recipients.push(teacher);
+                    }
+                });
+            }
+
+            const select = document.getElementById('recipientSelect');
+            select.innerHTML = '<option selected disabled>اختر المستقبل...</option>';
+            recipients.forEach(r => {
+                select.innerHTML += `<option value="${r.id}">${r.name}</option>`;
+            });
+        }
+
+        function sendMessage() {
+            const recipientId = parseInt(document.getElementById('recipientSelect').value);
+            const text = document.getElementById('messageText').value;
+
+            if (!recipientId) {
+                showToast('اختر المستقبل', 'error');
+                return;
+            }
+
+            if (!FormValidator.validateRequired(text)) {
+                showToast('اكتب رسالة', 'error');
+                return;
+            }
+
+            lms.sendMessage(lms.currentUser.id, recipientId, text);
+            showToast('تم إرسال الرسالة بنجاح', 'success');
+            
+            document.getElementById('recipientSelect').value = '';
+            document.getElementById('messageText').value = '';
+
+            loadNotifications();
+        }
+
+        function markAllAsRead() {
+            allNotifications.forEach(n => n.read = true);
+            lms.saveNotifications();
+            displayNotifications();
+            updateCounts();
+            showToast('تم وضع علامة على الكل كمقروء', 'success');
+        }
+
+        function deleteNotification(notifId) {
+            lms.notifications = lms.notifications.filter(n => n.id !== notifId);
+            lms.saveNotifications();
+            loadNotifications();
+            showToast('تم حذف الإشعار', 'success');
+        }
+
+        function deleteMessage(msgId) {
+            lms.messages = lms.messages.filter(m => m.id !== msgId);
+            lms.saveMessages();
+            loadNotifications();
+            showToast('تم حذف الرسالة', 'success');
+        }
+
+        function clearOldNotifications() {
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            
+            lms.notifications = lms.notifications.filter(n => 
+                new Date(n.createdDate) > oneWeekAgo
+            );
+            lms.saveNotifications();
+            loadNotifications();
+            showToast('تم حذف الإشعارات القديمة', 'success');
+        }
+
+        function deleteAllNotifications() {
+            if (confirm('هل أنت متأكد من حذف جميع الإشعارات؟')) {
+                const user = lms.currentUser;
+                lms.notifications = lms.notifications.filter(n => n.userId !== user.id);
+                lms.saveNotifications();
+                loadNotifications();
+                showToast('تم حذف جميع الإشعارات', 'success');
+            }
+        }
+
+        function filterNotifications() {
+            // Filter logic here
+        }
+
+        function searchMessages() {
+            // Search logic here
+        }
+
+        document.addEventListener('DOMContentLoaded', loadNotifications);
+    </script>
+</body>
+</html>

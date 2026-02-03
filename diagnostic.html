@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم التشخيصية - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .diagnostic-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-ok { background-color: #d4edda; color: #155724; }
+        .status-error { background-color: #f8d7da; color: #721c24; }
+        .status-info { background-color: #d1ecf1; color: #0c5460; }
+        .code-block {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body style="background-color: #f8f9fa;">
+    <nav class="navbar navbar-dark" style="background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-stethoscope"></i> لوحة التشخيص - Diagnostic Dashboard
+            </span>
+        </div>
+    </nav>
+
+    <div class="diagnostic-container">
+        <!-- Summary Section -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line"></i> ملخص النظام</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>عدد المستخدمين:</strong>
+                        <span class="status-badge status-ok" id="userCountBadge">0</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>عدد الكورسات:</strong>
+                        <span class="status-badge status-ok" id="courseCountBadge">0</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>حالة localStorage:</strong>
+                        <span class="status-badge status-ok" id="storageBadge">جاهز</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>المستخدم الحالي:</strong>
+                        <span class="status-badge status-info" id="currentUserBadge">لا يوجد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Overview -->
+        <div class="test-section">
+            <h4><i class="fas fa-database"></i> معلومات البيانات</h4>
+            
+            <div class="card mb-3">
+                <div class="card-header">👥 المستخدمون المتاحون</div>
+                <div class="card-body">
+                    <div id="usersList"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">📚 الكورسات المتاحة</div>
+                <div class="card-body">
+                    <div id="coursesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Test Section -->
+        <div class="test-section">
+            <h4><i class="fas fa-sign-in-alt"></i> اختبار تسجيل الدخول</h4>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="testEmail" value="ahmed@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" class="form-control" id="testPassword" value="123456">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button class="btn btn-success" onclick="testLogin()">
+                                <i class="fas fa-play"></i> اختبر التسجيل
+                            </button>
+                            <button class="btn btn-info" onclick="testAllUsers()">
+                                <i class="fas fa-list"></i> اختبر جميع المستخدمين
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-danger" onclick="testLogout()">
+                                <i class="fas fa-sign-out-alt"></i> اختبر التسجيل الخروج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="testResult" class="mt-3"></div>
+        </div>
+
+        <!-- Data Management Section -->
+        <div class="test-section">
+            <h4><i class="fas fa-tools"></i> إدارة البيانات</h4>
+            
+            <div class="card">
+                <div class="card-body">
+                    <button class="btn btn-warning" onclick="showStorageInfo()">
+                        <i class="fas fa-database"></i> عرض معلومات التخزين
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i> مسح جميع البيانات
+                    </button>
+                    <button class="btn btn-info" onclick="reloadSystem()">
+                        <i class="fas fa-sync"></i> إعادة تحميل النظام
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i> تصدير البيانات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Log Section -->
+        <div class="test-section">
+            <h4><i class="fas fa-terminal"></i> سجل وحدة التحكم</h4>
+            <div class="card">
+                <div class="card-body">
+                    <div id="consoleLog" class="code-block" style="max-height: 300px; overflow-y: auto;">
+                        <p style="color: #999;">انقر على الأزرار أعلاه لرؤية المخرجات هنا...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // System logger
+        let consoleLogs = [];
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString('ar-SA');
+            const logEntry = `[${timestamp}] ${message}`;
+            consoleLogs.push(logEntry);
+            
+            const logElement = document.getElementById('consoleLog');
+            logElement.innerHTML = consoleLogs.map(log => `<div>${log}</div>`).join('');
+            logElement.scrollTop = logElement.scrollHeight;
+            
+            console.log(logEntry);
+        }
+
+        // Update system info
+        function updateSystemInfo() {
+            document.getElementById('userCountBadge').textContent = lms.users.length;
+            document.getElementById('courseCountBadge').textContent = lms.courses.length;
+            document.getElementById('currentUserBadge').textContent = 
+                lms.currentUser ? `${lms.currentUser.name} (${lms.currentUser.role})` : 'لا يوجد';
+
+            // Display users
+            let usersHTML = '<ul class="list-group">';
+            lms.users.forEach(user => {
+                usersHTML += `<li class="list-group-item">
+                    <strong>${user.name}</strong> - ${user.email} 
+                    <span class="badge bg-info">${user.role}</span>
+                </li>`;
+            });
+            usersHTML += '</ul>';
+            document.getElementById('usersList').innerHTML = usersHTML;
+
+            // Display courses
+            let coursesHTML = '<ul class="list-group">';
+            lms.courses.forEach(course => {
+                coursesHTML += `<li class="list-group-item">
+                    <strong>${course.title}</strong> - ${course.category}
+                    <span class="badge bg-success">${course.level}</span>
+                </li>`;
+            });
+            coursesHTML += '</ul>';
+            document.getElementById('coursesList').innerHTML = coursesHTML;
+
+            log('تم تحديث معلومات النظام');
+        }
+
+        // Test login
+        function testLogin() {
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+
+            log(`اختبار التسجيل: ${email} / ${password}`);
+            const result = lms.login(email, password);
+
+            let resultHTML = `<div class="alert ${result.success ? 'alert-success' : 'alert-danger'}">
+                <strong>${result.success ? '✅ النتيجة: نجح' : '❌ النتيجة: فشل'}</strong><br>
+                <div class="mt-2 code-block">${JSON.stringify(result, null, 2)}</div>
+            </div>`;
+
+            document.getElementById('testResult').innerHTML = resultHTML;
+            updateSystemInfo();
+
+            if (result.success) {
+                log(`✅ تم التسجيل بنجاح: ${result.user.name}`);
+            } else {
+                log(`❌ فشل التسجيل: ${result.message}`);
+            }
+        }
+
+        // Test all users
+        function testAllUsers() {
+            log('اختبار جميع بيانات المستخدمين...');
+            let resultHTML = '<div class="alert alert-info"><h5>نتائج الاختبار:</h5>';
+
+            lms.users.forEach(user => {
+                const testResult = lms.login(user.email, user.password);
+                const status = testResult.success ? '✅' : '❌';
+                resultHTML += `<div>${status} ${user.email} - ${user.role}</div>`;
+                log(`${status} ${user.email}`);
+            });
+
+            resultHTML += '</div>';
+            document.getElementById('testResult').innerHTML = resultHTML;
+            updateSystemInfo();
+        }
+
+        // Test logout
+        function testLogout() {
+            log('اختبار تسجيل الخروج...');
+            lms.logout();
+            document.getElementById('testResult').innerHTML = 
+                '<div class="alert alert-success">✅ تم تسجيل الخروج بنجاح</div>';
+            updateSystemInfo();
+        }
+
+        // Show storage info
+        function showStorageInfo() {
+            log('عرض معلومات التخزين...');
+            const storageSize = JSON.stringify(localStorage).length;
+            const storageInfo = `
+                <div class="code-block">
+                عدد العناصر: ${Object.keys(localStorage).length}<br>
+                حجم localStorage: ${(storageSize / 1024).toFixed(2)} KB<br>
+                <br>
+                <strong>المفاتيح المخزنة:</strong><br>
+                ${Object.keys(localStorage).map(key => `- ${key}`).join('<br>')}
+                </div>
+            `;
+            document.getElementById('testResult').innerHTML = 
+                '<div class="alert alert-info">' + storageInfo + '</div>';
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من حذف جميع البيانات؟')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                log('تم مسح جميع البيانات');
+                location.reload();
+            }
+        }
+
+        // Reload system
+        function reloadSystem() {
+            log('إعادة تحميل النظام...');
+            location.reload();
+        }
+
+        // Export data
+        function exportData() {
+            const data = {
+                users: lms.users,
+                courses: lms.courses,
+                enrollments: lms.enrollments,
+                exams: lms.exams
+            };
+            
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'lms-data-export.json';
+            a.click();
+            
+            log('تم تصدير البيانات');
+        }
+
+        // Initialize
+        log('🎯 تم تحميل لوحة التشخيص بنجاح');
+        updateSystemInfo();
+    </script>
+</body>
+</html>

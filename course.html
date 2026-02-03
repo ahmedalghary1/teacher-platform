@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكورس - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .course-container {
+            display: flex;
+        }
+        .lessons-sidebar {
+            width: 300px;
+            background: var(--bg-secondary);
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            border-left: 2px solid var(--border-color);
+        }
+        .course-content {
+            flex: 1;
+            overflow-y: auto;
+            max-height: calc(100vh - 70px);
+        }
+        .lesson-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .lesson-item:hover {
+            background: var(--light-blue);
+        }
+        .lesson-item.active {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-color) 3px, var(--light-blue) 100%);
+            border-left: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .video-player {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .lesson-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard-student.html">
+                <i class="fas fa-arrow-right"></i> العودة
+            </a>
+            <span class="text-white" id="courseTitleNav"></span>
+            <div class="ms-auto">
+                <button class="btn btn-outline-light btn-sm" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="course-container">
+        <!-- Lessons Sidebar -->
+        <aside class="lessons-sidebar">
+            <div class="p-3">
+                <h5 style="color: var(--primary-color); margin-bottom: 1.5rem;">
+                    <i class="fas fa-book"></i> الدروس
+                </h5>
+                <div id="lessonsList"></div>
+            </div>
+        </aside>
+
+        <!-- Course Content -->
+        <div class="course-content p-4">
+            <!-- Video Player -->
+            <div class="video-player">
+                <iframe 
+                    id="videoPlayer"
+                    width="100%" 
+                    height="600" 
+                    src="" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h1 class="lesson-title" id="lessonTitle">اختر درساً</h1>
+                            <p id="lessonDescription" class="text-muted mb-4">اختر درساً من قائمة الدروس على اليمين</p>
+
+                            <!-- Lesson Details -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-clock" style="color: var(--primary-color); font-size: 1.5rem;"></i>
+                                        <div>
+                                            <small class="text-muted">مدة الدرس</small>
+                                            <p class="mb-0" id="lessonDuration"><strong>-</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-file-pdf" style="color: var(--danger-color); font-size: 1.5rem;"></i>
+                                        <div>
+                                            <small class="text-muted">الملفات</small>
+                                            <p class="mb-0"><strong id="filesCount">0</strong> ملف</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-list-check" style="color: var(--success-color); font-size: 1.5rem;"></i>
+                                        <div>
+                                            <small class="text-muted">الإكمال</small>
+                                            <p class="mb-0"><span id="completionStatus">⭕ لم تكمل</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lesson Text Content -->
+                            <div id="lessonContent">
+                                <p class="text-muted">
+                                    <i class="fas fa-info-circle"></i> اختر درساً لعرض المحتوى
+                                </p>
+                            </div>
+
+                            <!-- Resources Section -->
+                            <div id="resourcesSection" style="display: none; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                                <h5 class="mb-3" style="color: var(--primary-color);">
+                                    <i class="fas fa-download"></i> الملفات والموارد
+                                </h5>
+                                <div id="resourcesList" class="list-group">
+                                    <!-- سيتم ملؤها -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completion Button -->
+                    <div id="completionSection" class="mt-4">
+                        <button class="btn btn-success btn-lg w-100" id="completeBtn" onclick="completeLessonHandler()" style="display: none;">
+                            <i class="fas fa-check-circle"></i> تم مشاهدة الدرس - وضع علامة مكتمل
+                        </button>
+                        <button class="btn btn-secondary btn-lg w-100" id="completedBadge" style="display: none;">
+                            <i class="fas fa-check-double"></i> ✅ تم إكمال هذا الدرس
+                        </button>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline btn-lg flex-grow-1" id="prevBtn" onclick="previousLesson()">
+                            <i class="fas fa-arrow-left"></i> الدرس السابق
+                        </button>
+                        <button class="btn btn-outline btn-lg flex-grow-1" id="nextBtn" onclick="nextLesson()">
+                            الدرس التالي <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course Progress & Info -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-chart-line"></i> تقدمك</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <small class="text-muted">نسبة الإكمال</small>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar high" id="progressBar" style="width: 0%"></div>
+                                </div>
+                                <p class="mt-2 mb-0"><strong id="progressText">0%</strong></p>
+                            </div>
+                            <div class="alert alert-info" role="alert">
+                                <strong id="completedLessons">0</strong> من <strong id="totalLessons">0</strong> درس مكتملة
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-info-circle"></i> معلومات الكورس</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">
+                                <strong>المعلم:</strong><br>
+                                <span id="instructorInfo">-</span>
+                            </p>
+                            <p class="mb-2">
+                                <strong>المستوى:</strong><br>
+                                <span id="levelInfo">-</span>
+                            </p>
+                            <p class="mb-2">
+                                <strong>التقييم:</strong><br>
+                                <span id="ratingInfo">-</span>
+                            </p>
+                            <div class="alert alert-warning" role="alert">
+                                <i class="fas fa-crown"></i> تحتاج إلى 80% على الأقل للحصول على شهادة
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-comments"></i> ملاحظات</h5>
+                        </div>
+                        <div class="card-body">
+                            <textarea class="form-control" id="notesArea" placeholder="أكتب ملاحظاتك هنا..."></textarea>
+                            <button class="btn btn-sm btn-primary w-100 mt-2" onclick="saveNotes()">
+                                <i class="fas fa-save"></i> حفظ الملاحظات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (!lms.currentUser || lms.currentUser.role !== 'student') {
+            window.location.href = 'login.html';
+        }
+
+        // الحصول على ID الكورس من URL
+        const params = new URLSearchParams(window.location.search);
+        const courseId = parseInt(params.get('id'));
+        const course = lms.getCourse(courseId);
+        let currentLessonIndex = 0;
+
+        if (!course) {
+            window.location.href = 'dashboard-student.html';
+        }
+
+        // التحقق من الاشتراك في الكورس
+        const enrollment = lms.enrollments.find(e => e.studentId === lms.currentUser.id && e.courseId === courseId);
+        if (!enrollment) {
+            window.location.href = 'dashboard-student.html';
+        }
+
+        // تحميل الدروس
+        function loadLessons() {
+            const html = course.lessons.map((lesson, index) => {
+                const isCompleted = enrollment.completedLessons.includes(lesson.id);
+                return `
+                    <div class="lesson-item ${index === 0 ? 'active' : ''}" onclick="selectLesson(${index})">
+                        <div class="d-flex align-items-center gap-2">
+                            ${isCompleted ? '✅' : `<span style="font-weight: 700;">${index + 1}</span>`}
+                            <div style="flex: 1;">
+                                <p class="mb-0" style="font-size: 0.95rem;">${lesson.title}</p>
+                                <small class="text-muted">${lesson.duration} دقيقة</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('lessonsList').innerHTML = html;
+        }
+
+        // اختيار درس
+        function selectLesson(index) {
+            currentLessonIndex = index;
+            const lesson = course.lessons[index];
+            const isCompleted = enrollment.completedLessons.includes(lesson.id);
+
+            // تحديث الفيديو
+            document.getElementById('videoPlayer').src = lesson.videoUrl;
+
+            // تحديث البيانات
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonDescription').textContent = `الدرس ${index + 1} من ${course.lessons.length}`;
+            document.getElementById('lessonDuration').innerHTML = `<strong>${lesson.duration} دقيقة</strong>`;
+
+            // تحديث حالة الإكمال
+            if (isCompleted) {
+                document.getElementById('completeBtn').style.display = 'none';
+                document.getElementById('completedBadge').style.display = 'block';
+                document.getElementById('completionStatus').innerHTML = '✅ مكتمل';
+            } else {
+                document.getElementById('completeBtn').style.display = 'block';
+                document.getElementById('completedBadge').style.display = 'none';
+                document.getElementById('completionStatus').innerHTML = '⭕ لم تكمل';
+            }
+
+            // تحديث زر الملاحظات
+            const notes = localStorage.getItem(`notes_${courseId}_${lesson.id}`) || '';
+            document.getElementById('notesArea').value = notes;
+
+            // تحديث أزرار الملاحة
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === course.lessons.length - 1;
+
+            // تحديث العناصر النشطة
+            document.querySelectorAll('.lesson-item').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+
+            // تحديث التقدم
+            updateProgress();
+
+            // سكرول إلى أعلى
+            document.querySelector('.course-content').scrollTop = 0;
+        }
+
+        // إكمال الدرس
+        function completeLessonHandler() {
+            const lesson = course.lessons[currentLessonIndex];
+            const result = lms.completeLesson(lms.currentUser.id, courseId, lesson.id);
+            
+            if (result.success) {
+                showToast('مبروك! تم إكمال الدرس 🎉', 'success');
+                loadLessons();
+                selectLesson(currentLessonIndex);
+            }
+        }
+
+        // الدرس التالي
+        function nextLesson() {
+            if (currentLessonIndex < course.lessons.length - 1) {
+                selectLesson(currentLessonIndex + 1);
+            }
+        }
+
+        // الدرس السابق
+        function previousLesson() {
+            if (currentLessonIndex > 0) {
+                selectLesson(currentLessonIndex - 1);
+            }
+        }
+
+        // تحديث التقدم
+        function updateProgress() {
+            const total = course.lessons.length;
+            const completed = enrollment.completedLessons.length;
+            const percentage = Math.round((completed / total) * 100);
+
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '%';
+            document.getElementById('completedLessons').textContent = completed;
+            document.getElementById('totalLessons').textContent = total;
+        }
+
+        // حفظ الملاحظات
+        function saveNotes() {
+            const lesson = course.lessons[currentLessonIndex];
+            const notes = document.getElementById('notesArea').value;
+            localStorage.setItem(`notes_${courseId}_${lesson.id}`, notes);
+            showToast('تم حفظ الملاحظات ✍️', 'success');
+        }
+
+        // تحديث عنوان الصفحة
+        document.getElementById('courseTitleNav').textContent = course.title;
+
+        // تحميل معلومات المعلم
+        const instructor = lms.users.find(u => u.id === course.instructor);
+        document.getElementById('instructorName').innerHTML = `${instructor.avatar} ${instructor.name}`;
+        document.getElementById('instructorInfo').innerHTML = `${instructor.avatar} ${instructor.name}`;
+        document.getElementById('ratingInfo').innerHTML = `⭐ ${course.rating}/5 (${course.students} طالب)`;
+
+        // تحميل البيانات
+        window.addEventListener('load', () => {
+            loadLessons();
+            selectLesson(0);
+        });
+    </script>
+</body>
+</html>

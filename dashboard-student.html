@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطالب - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        .sidebar { width: 280px; }
+        .main-content { flex: 1; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open"></i> أكاديميتي
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm" id="themeToggle">🌙</button>
+                <div id="userInfo" class="text-white d-flex align-items-center gap-2">
+                    <span>👨‍🎓</span>
+                    <span>الطالب</span>
+                </div>
+                <a href="#" onclick="lms.logout(); window.location.href='login.html'" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul class="nav flex-column mt-3">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" onclick="showTab('overview')">
+                        <i class="fas fa-home"></i> لوحتي
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showTab('courses')">
+                        <i class="fas fa-book"></i> كورساتي
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showTab('exams')">
+                        <i class="fas fa-file-alt"></i> الامتحانات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showTab('certificates')">
+                        <i class="fas fa-award"></i> الشهادات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showTab('store')">
+                        <i class="fas fa-store"></i> متجر الكورسات
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content p-4">
+            <!-- Overview Tab -->
+            <div id="overview-tab">
+                <div class="mb-4">
+                    <h1 style="color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-chart-line"></i> مرحباً بك مجدداً! 👋
+                    </h1>
+                    <p class="text-muted">متابعة رحلتك التعليمية</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h3 id="enrolledCount">0</h3>
+                            <p>كورسات مشترك</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h3 id="completedCount">0</h3>
+                            <p>كورسات مكتملة</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h3 id="certificateCount">0</h3>
+                            <p>شهادات حصلت عليها</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h3 id="avgScore">0</h3>
+                            <p>متوسط درجاتك</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications & Quick Actions -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-bell"></i> الإشعارات</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="notificationsList" class="list-group list-group-flush">
+                                    <div class="list-group-item d-flex align-items-center gap-3">
+                                        <span style="font-size: 1.5rem;">📹</span>
+                                        <div>
+                                            <h6 class="mb-0">محاضرة جديدة في كورس البرمجة</h6>
+                                            <small class="text-muted">قبل ساعة</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex align-items-center gap-3">
+                                        <span style="font-size: 1.5rem;">✅</span>
+                                        <div>
+                                            <h6 class="mb-0">أحسنت! أكملت امتحان الفصل الأول</h6>
+                                            <small class="text-muted">قبل يومين</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-tasks"></i> المهام القادمة</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item py-3 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-0">اختبار الفصل الثاني - البرمجة</h6>
+                                            <small class="text-muted">متاح الآن</small>
+                                        </div>
+                                        <span class="badge badge-warning">قريب</span>
+                                    </div>
+                                    <div class="list-group-item py-3 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-0">إكمال درس جديد في الرياضيات</h6>
+                                            <small class="text-muted">في غضون أسبوع</small>
+                                        </div>
+                                        <span class="badge badge-secondary">قادم</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Courses Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar"></i> تقدمك في الكورسات</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="currentCoursesProgress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Tab -->
+            <div id="courses-tab" style="display: none;">
+                <h2 class="mb-4" style="color: var(--primary-color);">
+                    <i class="fas fa-book"></i> كورساتي
+                </h2>
+
+                <div id="coursesList" class="row g-4">
+                    <!-- سيتم ملؤها من JavaScript -->
+                </div>
+            </div>
+
+            <!-- Exams Tab -->
+            <div id="exams-tab" style="display: none;">
+                <h2 class="mb-4" style="color: var(--primary-color);">
+                    <i class="fas fa-file-alt"></i> الامتحانات
+                </h2>
+
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="filterExams('available')">متاحة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="filterExams('completed')">مكتملة</a>
+                    </li>
+                </ul>
+
+                <div id="examsList" class="row g-4">
+                    <!-- سيتم ملؤها من JavaScript -->
+                </div>
+            </div>
+
+            <!-- Certificates Tab -->
+            <div id="certificates-tab" style="display: none;">
+                <h2 class="mb-4" style="color: var(--primary-color);">
+                    <i class="fas fa-award"></i> شهاداتي
+                </h2>
+
+                <div id="certificatesList" class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card" style="background: linear-gradient(135deg, #ffd700, #ffed4e);">
+                            <div class="card-body text-center p-5">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">🏆</div>
+                                <h5 class="card-title">شهادة إكمال البرمجة</h5>
+                                <p class="card-text text-muted mb-3">أكملت بنجاح كورس أساسيات البرمجة</p>
+                                <small class="text-muted">صدرت بتاريخ: 2026-01-20</small><br>
+                                <button class="btn btn-primary btn-sm mt-3">
+                                    <i class="fas fa-download"></i> تحميل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>معلومة:</strong> ستحصل على شهادة عند إكمال أي كورس بنسبة 80% على الأقل
+                </div>
+            </div>
+
+            <!-- Store Tab -->
+            <div id="store-tab" style="display: none;">
+                <h2 class="mb-4" style="color: var(--primary-color);">
+                    <i class="fas fa-store"></i> متجر الكورسات
+                </h2>
+
+                <div class="row g-4">
+                    <!-- سيتم ملؤها من JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // التحقق من تسجيل الدخول
+        if (!lms.currentUser) {
+            console.warn('❌ المستخدم غير مسجل دخول - إعادة توجيه إلى صفحة التسجيل');
+            alert('يجب تسجيل الدخول أولاً');
+            window.location.href = 'login.html';
+        } else if (lms.currentUser.role !== 'student') {
+            console.warn('❌ المستخدم ليس طالباً - إعادة توجيه إلى لوحة المعلم');
+            alert('هذه الصفحة مخصصة للطلاب فقط');
+            window.location.href = 'dashboard-teacher.html';
+        } else {
+            console.log('✅ طالب مسجل دخول:', lms.currentUser.name);
+        }
+
+        // تحديث معلومات المستخدم
+        document.addEventListener('DOMContentLoaded', () => {
+            if (lms.currentUser) {
+                document.getElementById('userInfo').innerHTML = `
+                    <span>${lms.currentUser.avatar || '👨‍🎓'}</span>
+                    <span>${lms.currentUser.name}</span>
+                `;
+            }
+        });
+
+        // تحويل التبويبات
+        function showTab(tab) {
+            document.querySelectorAll('[id$="-tab"]').forEach(el => el.style.display = 'none');
+            document.getElementById(tab + '-tab').style.display = 'block';
+            document.querySelectorAll('.sidebar .nav-link').forEach(el => el.classList.remove('active'));
+            event.target.closest('.nav-link').classList.add('active');
+            
+            // تحديث البيانات
+            if (tab === 'courses') loadEnrolledCourses();
+            if (tab === 'exams') loadExams();
+            if (tab === 'store') loadStore();
+        }
+
+        // تحميل الكورسات المشترك بها
+        function loadEnrolledCourses() {
+            const courses = lms.getStudentCourses(lms.currentUser.id);
+            const html = courses.map(course => {
+                const enrollment = lms.enrollments.find(e => e.studentId === lms.currentUser.id && e.courseId === course.id);
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div style="font-size: 2rem; margin-bottom: 1rem;">${course.image}</div>
+                                <h5 class="card-title">${course.title}</h5>
+                                <p class="card-text text-muted" style="font-size: 0.9rem;">${Utils.truncate(course.description, 80)}</p>
+                                <div class="mb-3">
+                                    <small class="text-muted">التقدم</small>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: ${enrollment.progress}%"></div>
+                                    </div>
+                                    <small class="text-muted">${enrollment.progress}%</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <a href="course.html?id=${course.id}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-play-circle"></i> متابعة التعلم
+                                    </a>
+                                    <button class="btn btn-sm btn-outline" onclick="unrollCourse(${course.id})">
+                                        <i class="fas fa-times"></i> إلغاء الاشتراك
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('coursesList').innerHTML = html || '<div class="col-12"><div class="alert alert-info">أنت لم تشترك في أي كورسات بعد</div></div>';
+        }
+
+        // تحميل الامتحانات
+        function loadExams() {
+            const courses = lms.getStudentCourses(lms.currentUser.id);
+            const exams = lms.exams.filter(e => courses.some(c => c.id === e.courseId));
+            const results = lms.getStudentExamResults(lms.currentUser.id);
+
+            const html = exams.map(exam => {
+                const result = results.find(r => r.examId === exam.id);
+                const course = lms.getCourse(exam.courseId);
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-2 text-muted">${course.title}</h6>
+                                <h5 class="card-title">${exam.title}</h5>
+                                <p class="card-text">
+                                    <small>⏱️ ${exam.duration} دقيقة<br>
+                                    ✅ درجة النجاح: ${exam.passingScore}%</small>
+                                </p>
+                                ${result ? `
+                                    <div class="alert ${result.passed ? 'alert-success' : 'alert-danger'}" role="alert">
+                                        <strong>درجتك: ${result.score}/100</strong><br>
+                                        <small>${result.passed ? '✅ نجحت!' : '❌ لم تنجح - حاول مرة أخرى'}</small>
+                                    </div>
+                                ` : `
+                                    <a href="exam.html?id=${exam.id}" class="btn btn-sm btn-primary w-100">
+                                        <i class="fas fa-play-circle"></i> ابدأ الامتحان
+                                    </a>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('examsList').innerHTML = html || '<div class="col-12"><div class="alert alert-info">لا توجد امتحانات متاحة</div></div>';
+        }
+
+        // تحميل متجر الكورسات
+        function loadStore() {
+            const enrolledCourseIds = lms.enrollments
+                .filter(e => e.studentId === lms.currentUser.id)
+                .map(e => e.courseId);
+            
+            const availableCourses = lms.courses.filter(c => !enrolledCourseIds.includes(c.id));
+            
+            const html = availableCourses.map(course => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div style="font-size: 2rem; margin-bottom: 1rem;">${course.image}</div>
+                            <h5 class="card-title">${course.title}</h5>
+                            <p class="card-text text-muted">${course.description}</p>
+                            <div class="mb-3">
+                                <span class="badge badge-success me-2">👥 ${course.students} طالب</span>
+                                <span class="badge badge-primary">⭐ ${course.rating}/5</span>
+                            </div>
+                            <div class="alert ${course.price === 0 ? 'alert-success' : 'alert-warning'}" role="alert">
+                                <strong>${course.price === 0 ? 'مجاني 🎁' : course.price + ' ريال 💰'}</strong>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="enrollCourse(${course.id})">
+                                <i class="fas fa-star"></i> اشترك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('store-tab').querySelector('[id*="store"]').parentElement.innerHTML = html || '<div class="col-12"><div class="alert alert-info">جميع الكورسات مشترك فيها بالفعل</div></div>';
+        }
+
+        // الاشتراك في كورس
+        function enrollCourse(courseId) {
+            const result = lms.enrollCourse(lms.currentUser.id, courseId);
+            if (result.success) {
+                showToast('تم الاشتراك بنجاح! 🎉', 'success');
+                loadEnrolledCourses();
+            } else {
+                showToast(result.message, 'warning');
+            }
+        }
+
+        // إلغاء الاشتراك في كورس
+        function unrollCourse(courseId) {
+            if (confirm('هل أنت متأكد أنك تريد إلغاء الاشتراك في هذا الكورس؟')) {
+                lms.enrollments = lms.enrollments.filter(e => !(e.studentId === lms.currentUser.id && e.courseId === courseId));
+                lms.saveEnrollments();
+                showToast('تم إلغاء الاشتراك', 'success');
+                loadEnrolledCourses();
+            }
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const courses = lms.getStudentCourses(lms.currentUser.id);
+            const enrollments = lms.enrollments.filter(e => e.studentId === lms.currentUser.id);
+            const results = lms.getStudentExamResults(lms.currentUser.id);
+            const completedCourses = enrollments.filter(e => e.progress === 100).length;
+            const avgScore = results.length > 0 ? Math.round(results.reduce((sum, r) => sum + r.score, 0) / results.length) : 0;
+
+            document.getElementById('enrolledCount').textContent = courses.length;
+            document.getElementById('completedCount').textContent = completedCourses;
+            document.getElementById('certificateCount').textContent = completedCourses;
+            document.getElementById('avgScore').textContent = avgScore;
+
+            // عرض تقدم الكورسات
+            const progressHTML = enrollments.map(enrollment => {
+                const course = lms.getCourse(enrollment.courseId);
+                return `
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>${course.title}</strong>
+                            <span class="badge badge-primary">${enrollment.progress}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: ${enrollment.progress}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('currentCoursesProgress').innerHTML = progressHTML || '<p class="text-muted">لم تشترك في أي كورسات بعد</p>';
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        window.addEventListener('load', () => {
+            updateStats();
+            loadEnrolledCourses();
+        });
+    </script>
+</body>
+</html>

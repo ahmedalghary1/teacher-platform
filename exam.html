@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .exam-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light-blue), var(--light-purple));
+        }
+        .exam-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .timer {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .timer.warning {
+            color: var(--warning-color);
+        }
+        .timer.danger {
+            color: var(--danger-color);
+        }
+        .question-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .answer-option {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        .answer-option:hover {
+            background: var(--light-blue);
+            border-color: var(--primary-color);
+        }
+        .answer-option.selected {
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-color) 0%);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        .question-progress {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .progress-indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .progress-indicator.answered {
+            background: var(--success-color);
+            color: white;
+        }
+        .progress-indicator.current {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.3);
+        }
+        .results-section {
+            text-align: center;
+        }
+        .results-score {
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .results-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-message.passed {
+            color: var(--success-color);
+        }
+        .results-message.failed {
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-file-alt"></i> الامتحان
+            </a>
+            <span class="text-white ms-3" id="examTitle"></span>
+        </div>
+    </nav>
+
+    <div class="exam-container pt-5 pb-5">
+        <div class="exam-card">
+            <!-- Timer -->
+            <div class="timer" id="timer">
+                <i class="fas fa-clock"></i> <span id="timerValue">00:00</span>
+            </div>
+
+            <!-- Instructions -->
+            <div id="instructionsSection" class="card mb-4">
+                <div class="card-body text-center">
+                    <h2 class="mb-3">📋 تعليمات الامتحان</h2>
+                    <ul class="text-start" style="max-width: 500px; margin: 0 auto;">
+                        <li>اقرأ كل سؤال بعناية قبل الإجابة</li>
+                        <li>يمكنك تغيير إجابتك قبل إرسال الامتحان</li>
+                        <li>يجب الإجابة على جميع الأسئلة</li>
+                        <li>الوقت محدود، فأجب بسرعة</li>
+                        <li>لا يمكن العودة بعد إرسال الامتحان</li>
+                    </ul>
+                    <button class="btn btn-primary btn-lg mt-4" onclick="startExam()">
+                        <i class="fas fa-play-circle"></i> ابدأ الامتحان
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questions Section -->
+            <div id="questionsSection" style="display: none;">
+                <!-- Progress -->
+                <div class="question-progress" id="questionProgress"></div>
+
+                <!-- Current Question -->
+                <div id="currentQuestion"></div>
+
+                <!-- Navigation -->
+                <div class="d-flex gap-2 justify-content-between mt-4">
+                    <button class="btn btn-outline btn-lg" id="prevBtn" onclick="previousQuestion()">
+                        <i class="fas fa-arrow-left"></i> السابق
+                    </button>
+                    <span class="text-muted"><span id="currentNum">1</span> من <span id="totalNum">0</span></span>
+                    <button class="btn btn-outline btn-lg" id="nextBtn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button class="btn btn-success btn-lg" onclick="submitExam()">
+                        <i class="fas fa-check-circle"></i> إرسال الامتحان
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <div class="results-section">
+                    <h2 class="mb-4">🎓 النتائج</h2>
+                    <div class="results-score" id="scoreDisplay">0</div>
+                    <div class="results-message" id="resultMessage"></div>
+                    
+                    <div class="card mt-4 mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3">📊 تفاصيل الأداء</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong>عدد الإجابات الصحيحة:</strong><br>
+                                        <span id="correctCount">0</span> من <span id="totalCount">0</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong>درجة النجاح المطلوبة:</strong><br>
+                                        <span id="passingScore">60</span>%
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="feedbackSection" class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">📝 الإجابات والتصحيح</h5>
+                        </div>
+                        <div class="card-body" id="feedbackContent"></div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="dashboard-student.html" class="btn btn-primary btn-lg flex-grow-1">
+                            <i class="fas fa-home"></i> العودة إلى لوحتي
+                        </a>
+                        <button class="btn btn-secondary btn-lg flex-grow-1" onclick="location.reload()">
+                            <i class="fas fa-redo"></i> تحديث الصفحة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (!lms.currentUser || lms.currentUser.role !== 'student') {
+            window.location.href = 'login.html';
+        }
+
+        // الحصول على الامتحان من URL
+        const params = new URLSearchParams(window.location.search);
+        const examId = parseInt(params.get('id'));
+        const exam = lms.exams.find(e => e.id === examId);
+
+        if (!exam) {
+            window.location.href = 'dashboard-student.html';
+        }
+
+        let currentQuestionIndex = 0;
+        let answers = new Array(exam.questions.length).fill(null);
+        let timeRemaining = exam.duration * 60; // بالثواني
+        let timerInterval = null;
+
+        // عرض عنوان الامتحان
+        document.getElementById('examTitle').textContent = exam.title;
+        document.getElementById('totalNum').textContent = exam.questions.length;
+        document.getElementById('passingScore').textContent = exam.passingScore;
+
+        // دالة بدء الامتحان
+        function startExam() {
+            document.getElementById('instructionsSection').style.display = 'none';
+            document.getElementById('questionsSection').style.display = 'block';
+
+            // بدء العد التنازلي
+            startTimer();
+
+            // عرض الأسئلة
+            renderQuestions();
+            displayQuestion(0);
+        }
+
+        // بدء المؤقت
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const timeStr = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('timerValue').textContent = timeStr;
+
+            const timer = document.getElementById('timer');
+            if (timeRemaining <= 60) {
+                timer.classList.add('danger');
+                timer.classList.remove('warning');
+            } else if (timeRemaining <= 300) {
+                timer.classList.add('warning');
+                timer.classList.remove('danger');
+            }
+        }
+
+        // عرض الأسئلة
+        function renderQuestions() {
+            const progress = exam.questions.map((q, index) => `
+                <div class="progress-indicator ${answers[index] !== null ? 'answered' : ''} ${index === 0 ? 'current' : ''}" 
+                     onclick="displayQuestion(${index})" title="سؤال ${index + 1}">
+                    ${index + 1}
+                </div>
+            `).join('');
+            document.getElementById('questionProgress').innerHTML = progress;
+        }
+
+        // عرض سؤال محدد
+        function displayQuestion(index) {
+            currentQuestionIndex = index;
+            const question = exam.questions[index];
+
+            let html = `
+                <div class="question-box">
+                    <div class="question-number">${index + 1}</div>
+                    <h4 class="mb-3">${question.text}</h4>
+            `;
+
+            if (question.type === 'multiple') {
+                html += `<div class="mb-3">`;
+                question.options.forEach((option, i) => {
+                    const isSelected = answers[index] === i;
+                    html += `
+                        <div class="answer-option ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${index}, ${i})">
+                            <input type="radio" name="answer" ${isSelected ? 'checked' : ''}>
+                            <label style="margin: 0; cursor: pointer;">${option}</label>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (question.type === 'true_false') {
+                html += `<div class="mb-3">`;
+                ['صحيح', 'خطأ'].forEach((option, i) => {
+                    const isSelected = answers[index] === i;
+                    html += `
+                        <div class="answer-option ${isSelected ? 'selected' : ''}" onclick="selectAnswer(${index}, ${i})">
+                            <input type="radio" name="answer" ${isSelected ? 'checked' : ''}>
+                            <label style="margin: 0; cursor: pointer;">${option}</label>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            document.getElementById('currentQuestion').innerHTML = html;
+
+            // تحديث أزرار الملاحة
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === exam.questions.length - 1;
+            document.getElementById('currentNum').textContent = index + 1;
+
+            // تحديث الـ Progress
+            document.querySelectorAll('.progress-indicator').forEach((el, i) => {
+                el.classList.toggle('current', i === index);
+            });
+        }
+
+        // اختيار إجابة
+        function selectAnswer(questionIndex, answerIndex) {
+            answers[questionIndex] = answerIndex;
+            renderQuestions();
+            displayQuestion(questionIndex);
+        }
+
+        // السؤال التالي
+        function nextQuestion() {
+            if (currentQuestionIndex < exam.questions.length - 1) {
+                displayQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        // السؤال السابق
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                displayQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        // إرسال الامتحان
+        function submitExam() {
+            // التحقق من الإجابة على جميع الأسئلة
+            if (answers.includes(null)) {
+                showToast('يجب الإجابة على جميع الأسئلة!', 'warning');
+                return;
+            }
+
+            clearInterval(timerInterval);
+
+            // إرسال النتائج
+            const result = lms.submitExam(lms.currentUser.id, examId, answers);
+
+            if (result.success) {
+                displayResults(result.result);
+            } else {
+                showToast('حدث خطأ ما!', 'danger');
+            }
+        }
+
+        // عرض النتائج
+        function displayResults(result) {
+            document.getElementById('questionsSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+
+            // عرض الدرجة
+            document.getElementById('scoreDisplay').textContent = result.score + '/100';
+
+            // رسالة النتيجة
+            const resultMsg = document.getElementById('resultMessage');
+            if (result.passed) {
+                resultMsg.classList.add('passed');
+                resultMsg.innerHTML = '🎉 مبروك! نجحت في الامتحان!';
+            } else {
+                resultMsg.classList.add('failed');
+                resultMsg.innerHTML = `❌ للأسف لم تنجح. تحتاج إلى ${exam.passingScore}% على الأقل`;
+            }
+
+            // عرض التفاصيل
+            const correctCount = result.details.filter(d => d.isCorrect).length;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('totalCount').textContent = exam.questions.length;
+
+            // عرض التصحيح
+            let feedbackHTML = '';
+            result.details.forEach((detail, index) => {
+                const question = exam.questions[index];
+                const isCorrect = detail.isCorrect;
+                feedbackHTML += `
+                    <div class="mb-3 p-3 border-start" style="border-color: ${isCorrect ? 'var(--success-color)' : 'var(--danger-color)'}">
+                        <h6 class="mb-2">
+                            ${isCorrect ? '✅' : '❌'} السؤال ${index + 1}: ${question.text}
+                        </h6>
+                        <p class="mb-2">
+                            <strong>إجابتك:</strong> ${
+                                question.type === 'true_false' 
+                                    ? (detail.answer === 0 ? 'صحيح' : 'خطأ')
+                                    : question.options[detail.answer]
+                            }
+                        </p>
+                        ${!isCorrect ? `
+                            <p class="mb-0">
+                                <strong>الإجابة الصحيحة:</strong> ${
+                                    question.type === 'true_false' 
+                                        ? (question.correct === 0 ? 'صحيح' : 'خطأ')
+                                        : question.options[question.correct]
+                                }
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            document.getElementById('feedbackContent').innerHTML = feedbackHTML;
+
+            showToast(result.passed ? 'تم إرسال النتائج بنجاح 🎉' : 'حاول مرة أخرى!', result.passed ? 'success' : 'danger');
+        }
+
+        // تحميل الصفحة
+        window.addEventListener('load', () => {
+            // لا تبدأ الامتحان تلقائياً، انتظر حتى ينقر المستخدم على "ابدأ"
+        });
+    </script>
+</body>
+</html>

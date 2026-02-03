@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم والمساعدة - منصة التعليم</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book-open"></i> أكاديميتي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">الملف الشخصي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="themeToggle">🌙</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);">
+        <div class="container text-center text-white py-5">
+            <h1 class="mb-3">
+                <i class="fas fa-headset"></i> مركز الدعم والمساعدة
+            </h1>
+            <p class="mb-4" style="font-size: 1.2rem;">نحن هنا لمساعدتك في أي استفسار أو مشكلة</p>
+            <div class="input-group" style="max-width: 500px; margin: 0 auto;">
+                <input type="text" class="form-control" placeholder="ابحث عن موضوع..." id="searchFAQ">
+                <button class="btn btn-light" type="button" onclick="searchFAQ()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Left Column - FAQ -->
+            <div class="col-lg-8">
+                <!-- Quick Links -->
+                <div class="row g-3 mb-5">
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('general')">
+                            <i class="fas fa-question-circle fa-2x mb-2"></i><br>
+                            أسئلة عامة
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('account')">
+                            <i class="fas fa-user fa-2x mb-2"></i><br>
+                            الحسابات
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('courses')">
+                            <i class="fas fa-book fa-2x mb-2"></i><br>
+                            الكورسات
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('exams')">
+                            <i class="fas fa-pen-fancy fa-2x mb-2"></i><br>
+                            الامتحانات
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('payment')">
+                            <i class="fas fa-credit-card fa-2x mb-2"></i><br>
+                            الدفع
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-light btn-lg w-100" onclick="filterFAQ('technical')">
+                            <i class="fas fa-cogs fa-2x mb-2"></i><br>
+                            مشاكل تقنية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="accordion" id="faqAccordion">
+                    <!-- General FAQs -->
+                    <div class="accordion-item faq-item" data-category="general">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                <i class="fas fa-question-circle me-2"></i> ما هي منصة أكاديميتي؟
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                منصة أكاديميتي هي منصة تعليمية عربية تربط المعلمين والطلاب في بيئة تعليمية تفاعلية آمنة وموثوقة.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="general">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                <i class="fas fa-question-circle me-2"></i> هل المنصة مدفوعة أم مجانية؟
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                المنصة توفر كورسات مجانية وأخرى مدفوعة. يمكنك اختيار الكورسات التي تناسبك.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account FAQs -->
+                    <div class="accordion-item faq-item" data-category="account">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                <i class="fas fa-user me-2"></i> كيف أنشئ حساب جديد؟
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                اضغط على "إنشاء حساب" في الصفحة الرئيسية وأكمل النموذج بمعلوماتك الشخصية.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="account">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                <i class="fas fa-lock me-2"></i> نسيت كلمة المرور
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                اضغط على "نسيت كلمة المرور" في صفحة الدخول واتبع الخطوات لإعادة تعيين كلمة المرور.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course FAQs -->
+                    <div class="accordion-item faq-item" data-category="courses">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                <i class="fas fa-book me-2"></i> كيف أشترك في كورس؟
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                اختر الكورس الذي تريده واضغط على "ابدأ التعلم" ثم اتبع التعليمات.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="courses">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                <i class="fas fa-download me-2"></i> هل يمكنني تحميل المحتوى؟
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                نعم، يمكنك تحميل الملفات الملحقة بكل درس من صفحة الدرس.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam FAQs -->
+                    <div class="accordion-item faq-item" data-category="exams">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                <i class="fas fa-pen-fancy me-2"></i> كم مرة يمكنني تقديم الامتحان؟
+                            </button>
+                        </h2>
+                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                يمكنك تقديم الامتحان مرة واحدة فقط. يُرجى الاستعداد بشكل جيد قبل التقديم.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="exams">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                <i class="fas fa-hourglass me-2"></i> كم الوقت المسموح للامتحان؟
+                            </button>
+                        </h2>
+                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                يحدد المعلم وقت الامتحان عند إنشاؤه. تحقق من تفاصيل الامتحان لمعرفة الوقت المحدد.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment FAQs -->
+                    <div class="accordion-item faq-item" data-category="payment">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                                <i class="fas fa-credit-card me-2"></i> ما طرق الدفع المتاحة؟
+                            </button>
+                        </h2>
+                        <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                تتقبل المنصة: بطاقات الائتمان، التحويل البنكي، المحافظ الرقمية.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="payment">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                                <i class="fas fa-undo me-2"></i> هل يمكنني استرجاع المبلغ؟
+                            </button>
+                        </h2>
+                        <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                نعم، يمكنك طلب استرجاع المبلغ خلال 7 أيام من الدفع إذا لم تبدأ الكورس.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical FAQs -->
+                    <div class="accordion-item faq-item" data-category="technical">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq11">
+                                <i class="fas fa-bug me-2"></i> لا أستطيع تسجيل الدخول
+                            </button>
+                        </h2>
+                        <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                تأكد من إدخال البريد الإلكتروني وكلمة المرور بشكل صحيح. استخدم "نسيت كلمة المرور" إذا لزم الأمر.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-category="technical">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq12">
+                                <i class="fas fa-wifi me-2"></i> الفيديو لا يعمل
+                            </button>
+                        </h2>
+                        <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                تأكد من الاتصال بالإنترنت، وحاول تحديث الصفحة أو استخدام متصفح آخر.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Contact -->
+            <div class="col-lg-4">
+                <!-- Contact Form -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-envelope"></i> اتصل بنا
+                    </div>
+                    <div class="card-body">
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">الاسم</label>
+                                <input type="text" class="form-control" id="contactName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="contactEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">الموضوع</label>
+                                <select class="form-select" id="contactSubject" required>
+                                    <option selected disabled>اختر الموضوع...</option>
+                                    <option value="technical">مشكلة تقنية</option>
+                                    <option value="account">مشكلة في الحساب</option>
+                                    <option value="payment">مشكلة في الدفع</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">الرسالة</label>
+                                <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane"></i> إرسال
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i> معلومات التواصل
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6>
+                                <i class="fas fa-phone" style="color: var(--primary-color);"></i> الهاتف
+                            </h6>
+                            <p><a href="tel:+966123456789">+966 12 3456 789</a></p>
+                        </div>
+                        <div class="mb-3">
+                            <h6>
+                                <i class="fas fa-envelope" style="color: var(--primary-color);"></i> البريد الإلكتروني
+                            </h6>
+                            <p><a href="mailto:support@akademyti.com">support@akademyti.com</a></p>
+                        </div>
+                        <div class="mb-3">
+                            <h6>
+                                <i class="fas fa-clock" style="color: var(--primary-color);"></i> ساعات العمل
+                            </h6>
+                            <p>من الأحد إلى الخميس<br>9 صباحاً - 5 مساءً<br>(توقيت السعودية)</p>
+                        </div>
+                        <div>
+                            <h6>
+                                <i class="fas fa-share-alt" style="color: var(--primary-color);"></i> تابعنا
+                            </h6>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-primary rounded-circle">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="btn btn-sm btn-primary rounded-circle">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="btn btn-sm btn-primary rounded-circle">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="#" class="btn btn-sm btn-primary rounded-circle">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Chat -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-comments"></i> الدردشة المباشرة
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> فريق الدعم متصل الآن
+                        </div>
+                        <p class="text-muted mb-3">كيف يمكننا مساعدتك؟</p>
+                        <button class="btn btn-success w-100" onclick="openLiveChat()">
+                            <i class="fas fa-comments"></i> بدء الدردشة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة التعليم الذكية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function filterFAQ(category) {
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function searchFAQ() {
+            const searchTerm = document.getElementById('searchFAQ').value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const button = item.querySelector('.accordion-button');
+                const text = button.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openLiveChat() {
+            showToast('تم فتح الدردشة المباشرة. فريق الدعم جاهز للمساعدة', 'success');
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            if (!FormValidator.validateEmail(email)) {
+                showToast('البريد الإلكتروني غير صحيح', 'error');
+                return;
+            }
+
+            // Send message
+            showToast('تم إرسال رسالتك بنجاح. سنرد عليك قريباً', 'success');
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>
